@@ -60,8 +60,8 @@ the project, so nothing is shared.
 | Personal info → User IDs | Yes | Only with Google sign-in: the Neon Auth user id (`players.auth_user_id`) and the Google account id Neon Auth keeps | Yes | Account management |
 | App activity → App interactions | Yes | Games, guesses, scores, streaks, achievements, per-word solve counts, room membership | No | App functionality, Analytics |
 | App activity → Other user-generated content | Yes | Feedback messages, word reports, word suggestions, name reports | Yes | App functionality (support, moderation) |
-| App info and performance → Crash logs | Yes | Sentry error reports (frontend and API) | No | App functionality (diagnostics) |
-| App info and performance → Diagnostics | Yes | Browser user-agent stored with feedback; Sentry context | No | App functionality |
+| App info and performance → Crash logs | Yes | Sentry error reports (frontend and API) | No | Analytics (Google: "diagnose and fix bugs or crashes") |
+| App info and performance → Diagnostics | Yes | Browser user-agent stored with feedback; Sentry context | No | Analytics |
 | Device or other IDs | Yes | Random player ID in the `bv_anon` cookie; keyed hash of the IP for 24 h when a new ID is minted | No | App functionality, Fraud prevention/security |
 | Everything else (phone, contacts, photos, payments, health, …) | No | | | |
 
