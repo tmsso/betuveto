@@ -2363,15 +2363,23 @@ $99/yr, and needs Sign in with Apple once any other login is offered). The custo
   disabled) and the dark-mode blue (2.54:1). New fill tokens `game-button`/`game-go` (dark mode
   needs a light accent for links but a dark fill under white labels); an E2E runs axe in both
   themes and asserts the theme it audits. See D-16d.
-- `[ ]` **16.4 Bubblewrap project, signed AAB, TWA scope.** Scope `/` with `/admin` excluded.
+- `[x]` *(2026-12-05, via PWABuilder instead of Bubblewrap; see below)* **16.4 Bubblewrap project, signed AAB, TWA scope.** Scope `/` with `/admin` excluded.
   Use Play App Signing; the upload key goes in the password manager (the lost backup key is the
   cautionary tale). *(owner: Play developer account, one-time $25.)*
-- `[ ]` **16.5 `/.well-known/assetlinks.json`** on the domain (Digital Asset Links), using the
+  **Done 2026-12-05 (owner):** personal developer account, public developer name "tmsso".
+  App `com.tmsso.betuveto` created (Hungarian default, Game, free). PWABuilder package
+  (version 1.0.0.0, code 1, standalone, host betuveto.tmsso.com, start `/`) uploaded to the
+  closed testing track with Play App Signing; the upload keystore is in the owner's password
+  manager. **Open:** PWABuilder's default scope is `/`, so `/admin` is NOT excluded as planned
+  here; harmless (admin needs Magic Link login), but decide whether it matters.
+- `[x]` *(PR #156, 2026-11-22)* **16.5 `/.well-known/assetlinks.json`** on the domain (Digital Asset Links), using the
   SHA-256 fingerprint of the Play App Signing key, so it can only be finished after 16.4 has
   produced a Play Console app. Needs a `vercel.json` header/route check so the file is served
   as JSON without a redirect. **Plumbing done 2026-10-29 (PR #118):** the file is served as `[]`
   with `application/json`, 200 and no redirect (checked with curl on the preview); the real
   statement waits for the signing fingerprint. Steps in `docs/play-store.md`.
+  **Done (PR #156):** App signing key SHA-256 `2A:6D:…:13:F0` live; Google's Digital Asset
+  Links API returns it for the site. Still to confirm on a phone: no URL bar in the installed app.
 - `[~]` **16.6 Play Console paperwork** *(owner, Claude drafts text from the privacy page)*:
   **2026-11-10: PR #126 MERGED** — screenshots and feature graphic regenerated with the
   2026-11 design (teal/paper, Baloo title). **2026-11-11 (PR #145):** the Data safety draft now
@@ -2385,10 +2393,21 @@ $99/yr, and needs Sign in with Apple once any other login is offered). The custo
   screenshots, icon). **Drafts in `docs/play-store.md` (2026-10-29),** derived from the schema,
   not only the privacy page. Play requires a public developer email on the listing (Help
   10840893): the owner needs a dedicated address, kept only in Play Console.
+  **2026-12-05:** forms filled by the owner and the closed-test release SENT FOR REVIEW. PR #157
+  replaced the feature graphic (hu: BETŰVETŐ letter pile + words; it used to read "SZÓJÁTÉKŐ")
+  and fixed the Data safety draft (Crash logs + Diagnostics purpose = Analytics, per Google's
+  definition). Decisions taken in the form: display name is Collected, not Shared (player-visible
+  by user action is exempt); account creation = OAuth only; deletion URL = /privacy; no
+  partial-deletion option; Play Games Services skipped (no native code in a TWA). Still to
+  do: the English listing translation; check /privacy states the backup retention period
+  (Play asks for it on the deletion URL).
 - `[ ]` **16.7 Closed test: >= 12 opted-in testers for 14 consecutive days** before production
   access (new personal accounts since 2023-11-13; Play Console Help 14151465, verified
   2026-10-02, re-check at the time). A TWA shares Chrome's cookies, so existing testers keep their
   identity. *(owner: recruit testers.)*
+  **Set up 2026-12-05:** testers via Google Group betuveto-testers@googlegroups.com (members can
+  post, only managers view; also the feedback address); countries: Hungary's neighbours, UK, US,
+  Spain. Waiting for the first review; then recruit, 14 days from the 12th opt-in.
 - `[ ]` **16.8 Security hardening before wider reach.** CSP `script-src` (12.3 deferred it: needs
   the inline theme script, Sentry and the Neon Auth SDK allow-listed); rotate the bypass
   secret if not yet confirmed; `@neondatabase/auth` is still beta (11.15); confirm Sentry
